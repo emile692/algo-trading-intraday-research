@@ -76,5 +76,6 @@ def test_registry_records_this_lock_as_superseded_reference() -> None:
 
 def test_active_reference_pointer_targets_eight_sleeves() -> None:
     metadata = json.loads((ROOT / "docs" / "cleanup_manifest_metadata_2026.json").read_text(encoding="utf-8"))
-    assert metadata["active_reference"] == "docs/ACTIVE_EIGHT_SLEEVES.md"
-    assert metadata["previous_active_reference"] == "docs/ACTIVE_NINE_SLEEVES.md"
+    # Since 2026-12-09 the active reference is the nine-sleeve book with N5 (docs/ACTIVE_BOOK_20261210.md).
+    assert metadata["active_reference"] == "docs/ACTIVE_BOOK_20261210.md"
+    assert metadata["previous_active_reference"] == "docs/ACTIVE_EIGHT_SLEEVES.md"

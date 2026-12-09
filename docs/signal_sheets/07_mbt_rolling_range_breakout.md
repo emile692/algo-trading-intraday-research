@@ -1,4 +1,6 @@
-# Fiche signal 07/09 — MBT rolling range breakout
+# Fiche signal 07/10 — B1 · MBT rolling range breakout
+
+*Code de la sleeve : **B1** (ancien code S07 ; renommage du 9 décembre 2026 : N = MNQ, G = MGC, B = MBT).*
 
 ## 1. Carte d'identité
 
@@ -63,9 +65,9 @@ MBT : tick `5` points = `0,50 USD`, point `0,10 USD`, commission `1,41 USD/côt�
 
 ### 7.1 Exécution agrégée par instrument (depuis le 13 novembre 2026)
 
-Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MBT (S07 + S08 + S09) dans **une seule cible nette MBT**, de −3 à +3 contrats ([Book, section 7](BOOK.md)). Signal, taille et PnL suivi inchangés.
+Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MBT (B1 + B2 + B3) dans **une seule cible nette MBT**, de −3 à +3 contrats ([Book, section 7](BOOK.md)). Signal, taille et PnL suivi inchangés.
 
-S07 et S08 sont dans le même sens 83 % du temps où S07 est en position : la cible MBT est souvent à +2 ou −2.
+B1 et B2 sont dans le même sens 83 % du temps où B1 est en position : la cible MBT est souvent à +2 ou −2.
 
 **Limite Topstep.** Un MBT compte pour 1 lot. Au premier palier XFA (2 lots), deux sleeves MBT dans le même sens remplissent déjà la limite : une troisième entrée, MBT ou micro, est réduite ou refusée tant que la place n'est pas libérée ([Book, exemple 5](BOOK.md)).
 

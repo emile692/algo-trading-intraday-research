@@ -105,17 +105,17 @@ def test_stop_rule_thresholds() -> None:
             assert abs(new.loc[sleeve, "threshold_usd"] - old.loc[sleeve, "threshold_usd"]) < 1e-9
 
 
-def test_registry_points_to_this_lock() -> None:
+def test_registry_records_this_lock_as_superseded() -> None:
+    # Superseded on 2026-12-10 by nine_sleeve_equal_contract_reference_20261210 (+ N5, see SUPERSEDED.md);
+    # the active-pointer test moved to tests/test_locked_nine_sleeve_portfolio_20261210.py.
     ref = _json(REGISTRY)["active_reference"]
-    assert ref["portfolio_id"] == _config()["portfolio_id"]
-    assert ref["canonical_lock"]["path"] == "research/locked_eight_sleeve_portfolio_20261121/locked_eight_sleeve_config.json"
-    assert _sha256(ROOT / ref["canonical_lock"]["path"]) == ref["canonical_lock"]["sha256"]
-    assert ref["execution_rule"] == "strategy_registry/execution/netting_rule_20261121_r3.json"
-    assert ref["stop_rule"] == "strategy_registry/forward_monitoring/stop_rule_20261121.json"
-    assert ref["protective_orders"] == ["strategy_registry/execution/catastrophe_stop_20261121.json"]
-    assert ref["superseded_reference"]["portfolio_id"] == "eight_sleeve_equal_contract_reference_20261115"
-    assert _sha256(ROOT / ref["superseded_reference"]["path"]) == ref["superseded_reference"]["sha256"]
-    assert SHADOW not in ref["members"] and sorted(ref["members"]) == sorted(_config()["mapping"])
+    sup = ref["superseded_reference"]
+    assert sup["portfolio_id"] == _config()["portfolio_id"]
+    assert sup["path"] == "research/locked_eight_sleeve_portfolio_20261121/locked_eight_sleeve_config.json"
+    assert _sha256(ROOT / sup["path"]) == sup["sha256"]
+    assert "eight_sleeve_equal_contract_reference_20261115" in [r["portfolio_id"] for r in ref["earlier_superseded_references"]]
+    assert SHADOW not in ref["members"] and set(_config()["mapping"]) <= set(ref["members"])
+    assert (LOCK / "SUPERSEDED.md").exists()
 
 
 def test_netting_rule_r3_applies_to_this_lock() -> None:

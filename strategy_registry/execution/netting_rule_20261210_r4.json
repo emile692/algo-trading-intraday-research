@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "instrument_netting_nine_sleeves_20261210_r4",
+  "status": "ACTIVE_EXECUTION_RULE",
+  "decision_date": "2026-12-09",
+  "decision_authority": "explicit user decision of 2026-12-09 ('il faut que tu figes cette strat, on va l'intégrer dès demain si possible au book'; N5 = Algovibes viewer trend at 250 USD risk; naming N/G/B)",
+  "supersedes_rule": {
+    "rule_id": "instrument_netting_eight_sleeves_20261121_r3",
+    "path": "strategy_registry/execution/netting_rule_20261121_r3.json",
+    "sha256": "c93202a1ccd8dd4926213a2665e8ef3986b023755a4c07b8e5a336716b0db965",
+    "reason": "the superseded rule applies to eight_sleeve_equal_contract_reference_20261121; same logic, N5 added to the MNQ net"
+  },
+  "applies_to_portfolio": "nine_sleeve_equal_contract_reference_20261210",
+  "portfolio_lock_unchanged": true,
+  "rule": {
+    "net_target": "per instrument, sum of the signed positions of its active sleeves: MNQ = N1 + N2 + N3 + N5, MGC = G1 + G2, MBT = B1 + B2 + B3; N4 shadow excluded",
+    "sizing": "1 contract per sleeve, except N1 (native 1-4 contracts) and N5 (floor(250 / (R x 2)) contracts, R = 2 x mean 5-minute range; 0 = no order while the virtual N5 trade still blocks new N5 signals)",
+    "orders": "only the delta between the capped net target and the account position; vote changes at the open of the next minute; S01 stop and target as independent resting stop/limit orders whose quantity is the effect of the S01 exit on the capped net target, recomputed every minute; N5 stop as an independent resting stop order sized by the effect of the N5 exit on the capped net target, its price replaced after each 5-minute close when the trailing level moves (never loosened); N5 flat at 15:55 by the open of the 15:55 minute",
+    "caps": "Topstep lots: micro MNQ/MGC = 0.1 lot, MBT = 1 lot; Combine 50K 5 lots; XFA 2 lots below 1 500 USD balance, 3 lots from 1 500 to 2 000, 5 above, tier read on the previous end-of-session balance",
+    "cap_policy": "an event that would exceed a cap is reduced to the maximum allowed; open positions are never cut because of a cap; on any later event of the instrument the position moves towards the desired net within the caps, including an exit that frees room (catch-up buy/sell)",
+    "overlays": "none: no daily stop, no MBT net cap, no volatility scaling, no profit lock (all rejected)",
+    "reference_policy_functions": "src/portfolio/aggregator.py::next_position, ::allowed_abs"
+  },
+  "s01_order_note": "S01 is the 18-model ATR vote of signal sheet 01 rebuilt on MNQ v.0 (research/signal_sheet_01_atr18_v0): same entry, stop, target, 16:00 exit and native 1-4 contract sizing; frozen IS thresholds unchanged",
+  "frozen_files": {
+    "research/book_aggregation_risk_r1_20261112/FROZEN_SPECIFICATION.json": "79dd2257084df5d2c12ec54d9c587e541cb17913df125fdbaa3d34139e424f5c",
+    "src/portfolio/aggregator.py": "2fa0dd361d4325f8f6f452c6fc6f1f6df59bbc7d9fa4d130a84cc662b26926b3",
+    "src/analytics/topstep_lifecycle/simulator.py": "598029da5c51cd2a624a7ccbe88d5ebf0313fc86737e1de1a530c12bc7b0f5a2",
+    "research/book_aggregation_risk_r1_20261112/run_study.py": "854c1d944f3385d3ba40db867631354d07f9e59e83ba188dd2a77f79a67f1788",
+    "research/book_aggregation_risk_r1_20261112/HYPOTHESIS_CLOSURE.md": "5e6608958d823a1b8c4a148511fbc24adf16c8a80e9ebd9c685e5381a8956aed",
+    "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet": "6f16e1878db9fdb6071e25ec2eba29ce4bfc9a502541feace2f688f713639516",
+    "research/signal_sheet_01_atr18_v0/trades.csv": "f1cebc850627063234be6e4a380eacdb30d9ad015cfc977da27ad0525320ccc3",
+    "research/signal_sheet_02_cluster_v0/trades.csv": "9e887822e816c025865210c6dba71374c05a21a9758767fce71230df9692eab3",
+    "research/signal_sheet_03_cluster_v0/trades.csv": "774b2c62b102fbb323d1829c75ad569b35eea261b996973a330dd0d0d7b4f1c6",
+    "research/locked_nine_sleeve_portfolio_20261210/locked_nine_sleeve_config.json": "fd3ab5bffa141f8a0db3f5043c60203cebd1a62f883553fed22c3ac0426c1d1c",
+    "research/locked_nine_sleeve_portfolio_20261210/netting_check.json": "f73e9694f77e5fe4e3c7a9d6e2330a08d6fe766062946dbc2e345aacfa7071d7",
+    "strategy_registry/frozen_strategies/n5_mnq_viewer_trend_250.json": "bcaeadfe21d88e3799c032d51c7c489cd701ff99d36b13749b43f4d9dc88ec07",
+    "research/signal_sheet_10_n5_viewer_trend/trades.csv": "95b9ca92b88f4ebdb5923837c64a347e907b56e0d7c3f48c22d21aa124629f0e",
+    "research/signal_sheet_10_n5_viewer_trend/stop_path.csv": "4b111274414cc684f64915fbf57702d8b6ec1fa1f2434c6febfaf7c791e994aa",
+    "research/signal_sheet_10_n5_viewer_trend/n5_core.py": "928079170ed1a9948a60663d3e909c7f0d26c5629068454ab70af92f496746fc",
+    "research/signal_sheet_10_n5_viewer_trend/build_n5.py": "9faaf54e9e8a5dfa60cd2dc4363068bc94647d3985d411523570a1ff2ec34bb9"
+  },
+  "evidence": {
+    "selftest": "research/book_aggregation_risk_r1_20261112/results/selftest_report.json",
+    "is_selection": "research/book_aggregation_risk_r1_20261112/results/is/selection.json",
+    "oos_verdict": "research/book_aggregation_risk_r1_20261112/results/oos/oos_results.json",
+    "worked_examples": "docs/signal_sheets/BOOK.md section 6",
+    "netting_reconciliation_new_book": "research/locked_nine_sleeve_portfolio_20261210/netting_check.json",
+    "note": "the ADOPT_AGGREGATION_ONLY verdict of book_aggregation_risk_r1_20261112 was obtained with S01 baseline_fixed; aggregation is a pure execution identity (gross PnL identical, re-checked on the new book), so the verdict carries over; the risk-overlay rejections were not re-run"
+  },
+  "open_points": [
+    "1 MBT = 1 lot is a cautious reading of Topstep documentation, to confirm in TopstepX Risk Settings",
+    "BOOK.md section 6 example 2 (2024-01-31) uses a baseline_fixed S01 trade that does not exist in the reference S01",
+    "N5 adds up to 8 MNQ contracts on the lock window (peak net MNQ, all sleeves) and up to 25 contracts in 2019-2020: the 5-lot Combine cap (50 MNQ) and the XFA 2-lot tier (20 MNQ) can bind; the cap policy above applies unchanged"
+  ],
+  "governance": "any change to the rule or to a frozen file requires a new versioned rule file; this file is never overwritten",
+  "effective_from_session": "2026-12-10",
+  "naming": {
+    "mnq_orb_vwap_atr": {
+      "code": "N1",
+      "legacy_code": "S01"
+    },
+    "mnq_volatility_breakout": {
+      "code": "N2",
+      "legacy_code": "S02"
+    },
+    "mnq_compression_breakout": {
+      "code": "N3",
+      "legacy_code": "S03"
+    },
+    "mnq_atr_trend_flip": {
+      "code": "N4",
+      "legacy_code": "S04"
+    },
+    "mnq_viewer_trend": {
+      "code": "N5",
+      "legacy_code": "-"
+    },
+    "mgc_volatility_breakout": {
+      "code": "G1",
+      "legacy_code": "S05"
+    },
+    "mgc_gap_continuation": {
+      "code": "G2",
+      "legacy_code": "S06"
+    },
+    "mbt_rolling_range_breakout": {
+      "code": "B1",
+      "legacy_code": "S07"
+    },
+    "mbt_trend_pullback_ma_structure": {
+      "code": "B2",
+      "legacy_code": "S08"
+    },
+    "mbt_volatility_breakout": {
+      "code": "B3",
+      "legacy_code": "S09"
+    }
+  },
+  "n5_order_note": "N5 = mnq_viewer_trend, frozen spec strategy_registry/frozen_strategies/n5_mnq_viewer_trend_250.json; parity reference: research/signal_sheet_10_n5_viewer_trend/stop_path.csv (stop level after each 5-minute close)"
+}

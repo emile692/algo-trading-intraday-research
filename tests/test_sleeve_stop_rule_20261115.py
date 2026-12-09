@@ -20,13 +20,14 @@ def _rule() -> dict:
 
 def test_rule_is_superseded_by_the_v0_rule_with_the_same_statuses():
     # Superseded on 2026-11-21 by stop_rule_20261121.json (same rules, MNQ thresholds recomputed on MNQ v.0).
+    # Then superseded on 2026-12-10 by stop_rule_20261210.json (N5 added); the statuses carry over unchanged.
     rule, registry = _rule(), json.loads(REGISTRY.read_text(encoding="utf-8"))
     ref = registry["active_reference"]
-    new = json.loads((ROOT / ref["stop_rule"]).read_text(encoding="utf-8"))
-    assert ref["stop_rule"] == "strategy_registry/forward_monitoring/stop_rule_20261121.json"
+    new = json.loads((ROOT / "strategy_registry/forward_monitoring/stop_rule_20261121.json").read_text(encoding="utf-8"))
     assert new["supersedes"]["rule_id"] == rule["rule_id"]
     assert new["supersedes"]["sha256"] == hashlib.sha256(RULE.read_bytes()).hexdigest()
-    assert rule["applies_to_portfolio"] == ref["superseded_reference"]["portfolio_id"]
+    earlier = [r["portfolio_id"] for r in ref["earlier_superseded_references"]]
+    assert rule["applies_to_portfolio"] in earlier
     under_review = {v["sleeve"] for v in rule["retroactive_application"]["statuses_as_of_2026_11_15"].values()
                     if v["status"] == "ACTIVE_UNDER_REVIEW"}
     assert under_review == set(ref["under_review"])

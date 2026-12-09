@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "strategy_id": "mnq_viewer_trend_250",
+  "sleeve": "mnq_viewer_trend",
+  "code": "N5",
+  "naming": "MNQ sleeves N1..N5, MGC G1..G2, MBT B1..B3 (user decision 2026-12-09); technical ids (sleeve, file names) unchanged",
+  "status": "FROZEN_SPECIFICATION",
+  "frozen_on": "2026-12-09",
+  "decision_authority": "explicit user decision of 2026-12-09: 'il faut que tu figes cette strat, on va l'intégrer dès demain au book' ; sizing 'relance avec 250 USD' (rule of N1/S01)",
+  "origin": "Algovibes video 'A Viewer Built a Day Trading Strategy I Couldn't Break' (YouTube vP9YNnrftiA); rules of the video, unspecified lengths fixed a priori in research/algovibes_viewer_trend_replication_20261209/FROZEN_SPECIFICATION.json before any computation",
+  "instrument": {
+    "symbol": "MNQ",
+    "contract": "volume-ranked front month (MNQ.v.0), the contract production trades",
+    "tick_size": 0.25,
+    "point_value_usd": 2.0,
+    "commission_per_side_usd": 1.25,
+    "slippage_ticks_per_side": 1,
+    "timezone": "America/New_York"
+  },
+  "bars": {
+    "base": "1-minute OHLC of the full Globex session",
+    "signal_bars": "5-minute bars [hh:m0, hh:m5) built from the 1-minute bars of ONE contract (a 5-minute bar never mixes two contracts); open = first 1-minute open, high = max, low = min, close = last 1-minute close; a 5-minute bar exists if at least one 1-minute bar exists",
+    "contract_switch": "all indicators (SMA, ER, breakout extremes, average range) restart from empty history at the first bar of a new contract; with the overnight switch (18:00-20:00 ET) the RTH window of the next session always has enough bars",
+    "rth": "09:30-16:00 New York; RTH 5-minute bars start 09:30 .. 15:55"
+  },
+  "indicators": {
+    "sma": "SMA of the 5-minute close, 50 bars; rising = SMA_t > SMA_t-1; falling = SMA_t < SMA_t-1",
+    "efficiency_ratio": "Kaufman ER over 10 bars: |C_t - C_t-10| / sum_{i=t-9..t} |C_i - C_i-1|",
+    "breakout": "long: C_t > max(H_t-8 .. H_t-1); short: C_t < min(L_t-8 .. L_t-1) (8 previous bars, current bar excluded)",
+    "average_range": "simple mean of (H - L) of the last 14 five-minute bars, current bar included",
+    "noise_band": {
+      "source": "Zarattini, Aziz, Barbon (2024), 'Beat the Market'",
+      "session_open": "open of the 09:30 bar (RTH open) of the session",
+      "move": "for each previous RTH session d' and each 5-minute bar of the same start time: |close(d', bar) / open_RTH(d') - 1|",
+      "sigma": "mean of that move over the 14 previous RTH sessions at the same bar start time (current session excluded); at least 10 of the 14 values present (round(0.7 x 14))",
+      "prev_close": "close of the last RTH bar of the previous session; if the previous session's RTH close was on a different contract than today's RTH open, prev_close := today's open",
+      "upper": "max(open_RTH, prev_close) x (1 + 1.0 x sigma)",
+      "lower": "min(open_RTH, prev_close) x (1 - 1.0 x sigma)"
+    }
+  },
+  "entry": {
+    "evaluated_at": "close of each RTH 5-minute bar whose close time is in [09:40, 15:00] (bar start 09:35 .. 14:55)",
+    "long_if_all": ["C > SMA50 and SMA50 rising", "C > highest high of the 8 previous bars", "ER10 > 0.40", "C > upper noise band"],
+    "short_if_all": ["C < SMA50 and SMA50 falling", "C < lowest low of the 8 previous bars", "ER10 > 0.40", "C < lower noise band"],
+    "missing_data": "any indicator NaN (insufficient history, sigma with fewer than 10 sessions) = no signal",
+    "fill": "market order at the open of the next 5-minute bar (= open of its first 1-minute bar); research fill = that open +/- 1 tick adverse",
+    "one_position_at_a_time": "the sleeve holds at most one virtual position; a new signal is accepted only on a 5-minute bar that starts at or after the 5-minute bar containing the previous exit minute",
+    "no_pyramiding": true
+  },
+  "sizing": {
+    "rule": "contracts = floor(250 USD / (R x 2 USD)), R = 2.0 x average_range of the signal bar (points)",
+    "budget_usd": 250.0,
+    "same_as": "N1 (S01, mnq_orb_vwap_atr): 0.5 % of a 50 000 USD account",
+    "zero_contract": "if contracts = 0 no order is sent, BUT the sleeve still runs the virtual trade (same stop path and exit) and stays busy until its virtual exit; the next signal is handled as if the trade had been taken",
+    "no_cap_inside_the_sleeve": "no per-sleeve contract cap; observed executed size: median 1-2 contracts since 2022, maximum 6 (2022), 8 (2023, 2024), 5 (2025), 3 (2026), up to 16 in 2020 and 25 in 2019 when the 5-minute range was small; the Topstep lot cap of the netting rule applies to the instrument net position",
+    "observed": "see research/signal_sheet_10_n5_viewer_trend/summary.json contracts_by_year"
+  },
+  "exit": {
+    "initial_stop": "long: floor_to_tick(entry_fill - R); short: ceil_to_tick(entry_fill + R) (rounded away from the price)",
+    "trailing_stop": "at each 5-minute close k after entry (entry bar included): best = highest high (long) / lowest low (short) of the 5-minute bars since entry; candidate = floor_to_tick(best - 3.5 x average_range_k) (long) / ceil_to_tick(best + 3.5 x average_range_k) (short); stop = max(stop, candidate) (long) / min(stop, candidate) (short); the new level applies from the next 1-minute bar",
+    "stop_execution": "resting stop order at the broker; research checks every 1-minute bar: long exits when low <= stop, fill = min(minute open, stop) - 1 tick; short when high >= stop, fill = max(minute open, stop) + 1 tick",
+    "time_exit": "flat at the open of the 15:55 1-minute bar (market), -/+ 1 tick; on early-close sessions without a 15:55 bar: at the close of the last RTH bar",
+    "no_take_profit": true,
+    "no_overnight": true,
+    "exit_reason_codes": {"stop": "initial stop", "trail": "stop after at least one trailing move", "eod": "15:55 time exit"}
+  },
+  "netting": {
+    "instrument_target": "MNQ = N1 + N2 + N3 + N5 (N4 shadow excluded)",
+    "n5_orders": "N5's stop is an independent resting stop order (like N1's stop/target), quantity = effect of N5's exit on the capped MNQ net target, recomputed every minute; its price is replaced after each 5-minute close when the trailing level moves",
+    "rule_file": "strategy_registry/execution/netting_rule_20261210_r4.json"
+  },
+  "reference_implementation": {
+    "signals_and_indicators": "research/signal_sheet_10_n5_viewer_trend/n5_core.py",
+    "execution_and_ledger": "research/signal_sheet_10_n5_viewer_trend/build_n5.py",
+    "ledger": "research/signal_sheet_10_n5_viewer_trend/trades.csv",
+    "stop_path": "research/signal_sheet_10_n5_viewer_trend/stop_path.csv (stop level after every 5-minute close of every virtual trade, for parity tests)",
+    "daily": "research/signal_sheet_10_n5_viewer_trend/daily_results.csv",
+    "summary": "research/signal_sheet_10_n5_viewer_trend/summary.json",
+    "minute_data": "data/downloaded/MNQ_v_0_1m_20190501_20261120.parquet (Databento MNQ.v.0 unadjusted, 2019-05-05 .. 2026-11-19)",
+    "prices": "the ledger is on actual (unadjusted) traded prices; the book's intraday paths use the back-adjusted MNQ v.0 file, so N5 prices are shifted by the roll offset of their contract there (PnL unchanged)",
+    "hashes": "filled in by research/locked_nine_sleeve_portfolio_20261210/relock_nine_sleeves_20261210.py in the lock config (sleeve_sources.mnq_viewer_trend)"
+  },
+  "validation_status": {
+    "parameters": "chosen by the video's author on 2020-2025 CFD data (3 750-combination search); 2026 kept out by the author",
+    "our_replication": "research/algovibes_viewer_trend_replication_20261209 (notebook notebooks/algovibes_viewer_trend_replication_client.executed.ipynb): MNQ 2020-2026 +226 R, NQ 2010-2019 holdout +158 R (PF 1.14, cost-fragile), 0/200 random-direction draws, 729-grid 100 % positive, PBO 0.24-0.37",
+    "lock_window_caveat": "2024-01-02 -> 2026-03-19 lies inside the author's search period: the lock-window figures are in-sample for N5's parameters",
+    "no_shadow_period": "integrated without a shadow period by explicit user decision; the prospective record starts with the first session after 2026-12-09",
+    "never_retune": "any change = new versioned specification"
+  }
+}

@@ -94,11 +94,10 @@ def test_forward_registry_records_this_lock_as_superseded_and_shadows_s04() -> N
     # the active-pointer test moved to tests/test_locked_eight_sleeve_portfolio_20261121.py.
     registry = json.loads((ROOT / "strategy_registry" / "forward_monitoring" / "registry.json").read_text(encoding="utf-8"))
     active = registry["active_reference"]
-    superseded = active["superseded_reference"]
-    assert superseded["portfolio_id"] == _config()["portfolio_id"]
+    superseded = next(r for r in active["earlier_superseded_references"] if r["portfolio_id"] == _config()["portfolio_id"])
     assert superseded["path"] == "research/locked_eight_sleeve_portfolio_20261115/locked_eight_sleeve_config.json"
     assert _sha256(ROOT / superseded["path"]) == superseded["sha256"]
-    assert SHADOW not in active["members"] and sorted(active["members"]) == sorted(_config()["mapping"])
+    assert SHADOW not in active["members"] and set(_config()["mapping"]) <= set(active["members"])
     shadow = next(entry for entry in registry["forward_monitoring"] if entry["id"] == SHADOW)
     assert shadow["status"] == "SHADOW_FORWARD_ONLY" and shadow["allocation"] == 0
     assert _sha256(ROOT / shadow["spec_path"]) == shadow["spec_sha256"]

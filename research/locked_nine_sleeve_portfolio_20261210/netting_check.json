@@ -1,0 +1,16 @@
+{
+  "window": [
+    "2024-01-02",
+    "2026-03-19"
+  ],
+  "sessions": 572,
+  "separate_net_usd": 46952.46000000001,
+  "netted_net_usd": 46983.96000000035,
+  "gross_usd": 57519.00000000001,
+  "separate_costs_usd": 10566.540000000003,
+  "netted_costs_usd": 10535.039999999943,
+  "peak_lots_uncapped": 3.6,
+  "peak_mnq_net_contracts_uncapped": 8,
+  "n5_separate_net_usd": 15313.0,
+  "engine": "src/portfolio/aggregator.py (unchanged); MNQ = N1 + N2 + N3 + N5 on MNQ v.0 back-adjusted; N5 prices shifted by the roll offset"
+}

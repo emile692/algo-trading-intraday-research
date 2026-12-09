@@ -58,6 +58,7 @@ for _number, _names in {
     7: ("07_indicator_donchian.png", "07_equity_curve.png"),
     8: ("08_indicator_ema_pullback.png", "08_equity_curve.png"),
     9: ("09_indicator_atr_breakout.png", "09_equity_curve.png"),
+    10: ("10_indicator_viewer_trend.png", "10_equity_curve.png"),
 }.items():
     for _kind, _filename in zip(("indicator", "equity"), _names):
         INTERACTIVE_IMAGE_PATTERNS[f"s{_number:02d}_{_kind}"] = re.compile(
@@ -70,25 +71,30 @@ EQUITY_DATA = {
     1: ROOT / "research" / "signal_sheet_01_atr18_v0" / "daily_results.csv",
     **{number: ROOT / "research" / f"signal_sheet_{number:02d}_cluster_v0" / "daily_results.csv" for number in range(2, 5)},
     **{number: ROOT / "research" / f"signal_sheet_{number:02d}_cluster" / "daily_results.csv" for number in range(5, 10)},
+    # Sheet 10 (N5, 2026-12-09): frozen risk-sized ledger on MNQ v.0 unadjusted.
+    10: ROOT / "research" / "signal_sheet_10_n5_viewer_trend" / "daily_results.csv",
 }
+N5_EXAMPLE_DAY = ROOT / "research" / "signal_sheet_10_n5_viewer_trend" / "sheet_example_day.csv"
 # BOOK.md section 6 (2026-11-21): active eight-sleeve book on its full sample and as three instrument signals.
 THREE_SIGNALS_DIR = ROOT / "research" / "book_three_signals_20261121"
 SIGNAL_COLORS = {"MNQ": "#2a78d6", "MGC": "#eb6834", "MBT": "#1baf7a", "Book 8": "#102b4e"}
 SEGMENT_FILL = {"mixte": "#e6e5e1", "OOS": "#dbe8f4"}
-SHEET_LABELS = {
-    1: "01 · MNQ ORB + VWAP + ATR",
-    2: "02 · MNQ volatility breakout",
-    3: "03 · MNQ compression breakout",
-    4: "04 · MNQ ATR trend flip",
-    5: "05 · MGC volatility breakout",
-    6: "06 · MGC gap continuation",
-    7: "07 · MBT rolling range breakout",
-    8: "08 · MBT trend pullback MA",
-    9: "09 · MBT volatility breakout",
+SHEET_LABELS = {  # codes N/G/B since 2026-12-09
+    1: "01 · N1 · MNQ ORB + VWAP + ATR",
+    2: "02 · N2 · MNQ volatility breakout",
+    3: "03 · N3 · MNQ compression breakout",
+    4: "04 · N4 · MNQ ATR trend flip",
+    5: "05 · G1 · MGC volatility breakout",
+    6: "06 · G2 · MGC gap continuation",
+    7: "07 · B1 · MBT rolling range breakout",
+    8: "08 · B2 · MBT trend pullback MA",
+    9: "09 · B3 · MBT volatility breakout",
+    10: "10 · N5 · MNQ viewer trend",
 }
+N_SHEETS = len(SHEET_LABELS)
 OOS_START = {
     1: "2024-02-28", 2: "2024-01-01", 3: "2024-01-01", 4: "2024-01-01",
-    5: "2024-01-01", 6: "2024-01-01", 7: "2025-05-29", 8: "2025-05-29", 9: "2025-05-29",
+    5: "2024-01-01", 6: "2024-01-01", 7: "2025-05-29", 8: "2025-05-29", 9: "2025-05-29", 10: "2026-03-20",
 }
 OOS_LABEL = {
     1: "Historique OOS réutilisé",
@@ -100,6 +106,7 @@ OOS_LABEL = {
     7: "Legacy OOS réutilisé",
     8: "Legacy OOS réutilisé",
     9: "Legacy OOS réutilisé",
+    10: "Après la fin des données du lock (déjà lu)",
 }
 
 CSS = r"""
@@ -753,6 +760,36 @@ def equity_figure(number: int) -> go.Figure:
     return figure
 
 
+def viewer_trend_indicator_figure() -> go.Figure:
+    """N5 example day (written by research/signal_sheet_10_n5_viewer_trend/make_sheet_assets.py)."""
+    d = pd.read_csv(N5_EXAMPLE_DAY, parse_dates=["ts", "entry_time", "exit_time"])
+    first = d.iloc[0]
+    figure = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[.76, .24], vertical_spacing=.04)
+    figure.add_trace(go.Candlestick(x=d["ts"], open=d["open"], high=d["high"], low=d["low"], close=d["close"], name="MNQ 5 min",
+                                    increasing_line_color="#6b7a8c", decreasing_line_color="#9aa6b4"), row=1, col=1)
+    for column, name, style in (("sma50", "SMA 50", {"color": "#eb6834", "width": 2}),
+                                ("noise_upper", "Bande de bruit haute", {"color": "#1769aa", "width": 1.6, "dash": "dash"}),
+                                ("hh8", "Plus haut des 8 barres précédentes", {"color": "#666666", "width": 1, "dash": "dot", "shape": "hv"}),
+                                ("stop_level", "Stop (initial puis suiveur)", {"color": "#c45a4a", "width": 2, "shape": "hv"})):
+        figure.add_trace(go.Scatter(x=d["ts"], y=d[column], mode="lines", name=name, line=style,
+                                    hovertemplate="%{x|%H:%M}<br>%{y:,.2f}<extra>" + name + "</extra>"), row=1, col=1)
+    figure.add_trace(go.Scatter(x=[first["entry_time"]], y=[first["entry_price"]], mode="markers", name="Entrée",
+                                marker={"symbol": "triangle-up", "size": 13, "color": "#25855a"},
+                                hovertemplate=f"Entrée %{{y:,.2f}}<br>{int(first['quantity'])} contrats<extra></extra>"), row=1, col=1)
+    figure.add_trace(go.Scatter(x=[first["exit_time"]], y=[first["exit_price"]], mode="markers", name="Sortie",
+                                marker={"symbol": "triangle-down", "size": 13, "color": "#c45a4a"},
+                                hovertemplate=f"Sortie %{{y:,.2f}}<br>{first['net_pnl_usd']:,.2f} USD net<extra></extra>"), row=1, col=1)
+    figure.add_trace(go.Scatter(x=d["ts"], y=d["er10"], mode="lines", name="Efficiency ratio 10", line={"color": "#1769aa", "width": 1.6}), row=2, col=1)
+    figure.add_hline(y=.4, line_dash="dash", line_color="#c45a4a", row=2, col=1)
+    figure.update_yaxes(title_text="Prix (points)", row=1, col=1)
+    figure.update_yaxes(title_text="ER10", range=[0, 1], row=2, col=1)
+    figure.update_xaxes(rangeslider_visible=False, tickformat="%H:%M")
+    figure.update_layout(title={"text": f"N5 — journée du {first['ts']:%d/%m/%Y}", "x": .5}, height=620, hovermode="x unified",
+                         legend={"orientation": "h", "x": .5, "xanchor": "center", "y": -0.08},
+                         margin={"l": 65, "r": 25, "t": 70, "b": 70}, paper_bgcolor="white")
+    return figure
+
+
 def _segment_rects(figure: go.Figure, dates: pd.Series, labels: pd.Series, row: int | None = None) -> None:
     spans: list[list] = []
     for label, day in zip(labels, dates):
@@ -850,6 +887,8 @@ def interactive_sheet_figures(index: int) -> dict[str, str]:
         indicator = ema_pullback_indicator_figure()
     elif index == 9:
         indicator = normalized_breakout_figure("MBT", 100000, 4000, .40, .10)
+    elif index == 10:
+        indicator = viewer_trend_indicator_figure()
     else:
         return {}
     return {
@@ -950,8 +989,8 @@ def title_from_markdown(text: str) -> str:
 def build(output_dir: Path, mermaid_js: Path) -> list[Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     sheets = sorted(path for path in SOURCE_DIR.glob("*.md") if SHEET_PATTERN.match(path.name))
-    if len(sheets) != 9:
-        raise RuntimeError(f"Expected 9 signal sheets, found {len(sheets)}")
+    if len(sheets) != N_SHEETS:
+        raise RuntimeError(f"Expected {N_SHEETS} signal sheets, found {len(sheets)}")
     if not mermaid_js.is_file():
         raise FileNotFoundError(mermaid_js)
 
@@ -981,11 +1020,13 @@ def build(output_dir: Path, mermaid_js: Path) -> list[Path]:
             if index == 1
             else "30 OCTOBRE 2026"
             if index == 2
+            else "9 DÉCEMBRE 2026"
+            if index == 10
             else "1 NOVEMBRE 2026"
         )
         decorated = (
-            f'<div class="document-meta">FICHE SIGNAL {index:02d}/09 · DOCUMENT CLIENT · ÉDITION {edition}'
-            f' · MISE À JOUR 13 NOVEMBRE 2026 : EXÉCUTION AGRÉGÉE'
+            f'<div class="document-meta">FICHE SIGNAL {index:02d}/{N_SHEETS:02d} · DOCUMENT CLIENT · ÉDITION {edition}'
+            + (' · MISE À JOUR 13 NOVEMBRE 2026 : EXÉCUTION AGRÉGÉE' if index < 10 else ' · ACTIVE DEPUIS LE 10 DÉCEMBRE 2026')
             + (' · MISE À JOUR 21 NOVEMBRE 2026 : DONNÉES MNQ v.0' if index <= 4 else '')
             + '</div>'
             + body
@@ -1010,17 +1051,17 @@ def build(output_dir: Path, mermaid_js: Path) -> list[Path]:
     toc += f'<li><a href="#book">{html.escape(book_title)}</a></li>'
     sections = "".join(
         f'<section class="signal-sheet{" first" if index == 0 else ""}" id="{html.escape(anchor)}">'
-        f'<div class="document-meta">FICHE SIGNAL {index + 1:02d}/09 · DOCUMENT CLIENT</div>{body}</section>'
+        f'<div class="document-meta">FICHE SIGNAL {index + 1:02d}/{N_SHEETS:02d} · DOCUMENT CLIENT</div>{body}</section>'
         for index, (anchor, _, body) in enumerate(rendered_sheets)
     )
     sections += f'<section class="book-section" id="book"><div class="document-meta">BOOK · CORRÉLATIONS, RISQUES ET EXÉCUTION AGRÉGÉE</div>{book_body}</section>'
     consolidated_body = f"""
 <section class="cover">
   <div class="eyebrow">Portefeuille intraday · Référence verrouillée</div>
-  <h1>Les 9 sleeves<br>Fiches signal</h1>
+  <h1>Les 10 sleeves<br>Fiches signal</h1>
   <div class="rule"></div>
   <p>Guide pédagogique complet : intuition, données, paramètres, construction, exécution, risques et procédure de réimplémentation.</p>
-  <div class="date">Édition du 1er novembre 2026 · Equal-contract [1,1,1,1,1,1,1,1,1]<br>Mise à jour du 13 novembre 2026 : S04 en shadow, exécution agrégée par instrument (Book, section 7)<br>Mise à jour du 21 novembre 2026 : sleeves MNQ (01–04) sur MNQ v.0 ajusté de l'écart de roll ; book retenu à 8 sleeves lu comme trois signaux MNQ, MGC, MBT (Book, section 6)</div>
+  <div class="date">Édition du 1er novembre 2026 · Equal-contract [1,1,1,1,1,1,1,1,1]<br>Mise à jour du 13 novembre 2026 : S04 en shadow, exécution agrégée par instrument (Book, section 7)<br>Mise à jour du 21 novembre 2026 : sleeves MNQ (01–04) sur MNQ v.0 ajusté de l'écart de roll ; book retenu à 8 sleeves lu comme trois signaux MNQ, MGC, MBT (Book, section 6)<br>Mise à jour du 9 décembre 2026 : codes N/G/B ; N5 MNQ viewer trend (fiche 10) entre dans le book le 10 décembre, 9 sleeves actives + N4 en shadow (Book, section 9)</div>
 </section>
 <section class="toc">
   <h1>Sommaire</h1>
@@ -1031,7 +1072,7 @@ def build(output_dir: Path, mermaid_js: Path) -> list[Path]:
 """
     consolidated = output_dir / "00_portefeuille_9_sleeves_complet.html"
     consolidated.write_text(
-        page("Portefeuille intraday — 9 fiches signal", consolidated_body, "mermaid.min.js", "plotly.min.js"),
+        page("Portefeuille intraday — 10 fiches signal", consolidated_body, "mermaid.min.js", "plotly.min.js"),
         encoding="utf-8",
     )
     outputs.append(consolidated)

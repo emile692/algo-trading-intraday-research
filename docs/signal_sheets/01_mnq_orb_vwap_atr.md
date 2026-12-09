@@ -1,4 +1,6 @@
-# Fiche signal 01/09 — MNQ ORB + VWAP + ATR
+# Fiche signal 01/10 — N1 · MNQ ORB + VWAP + ATR
+
+*Code de la sleeve : **N1** (ancien code S01 ; renommage du 9 décembre 2026 : N = MNQ, G = MGC, B = MBT).*
 
 ## 1. Carte d'identité
 
@@ -92,11 +94,11 @@ Tick MNQ `0,25` point = `0,50 USD`; valeur du point `2 USD`. Coûts de recherche
 
 ### 7.1 Exécution agrégée par instrument (depuis le 13 novembre 2026)
 
-Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MNQ actives (S01 + S02 + S03) dans **une seule cible nette MNQ**, et seule la différence avec la position du compte est envoyée ([Book, section 7](BOOK.md)). Le signal, la taille, les horaires et le PnL suivi pour la sleeve ne changent pas : la sleeve garde son état virtuel et sa règle d'arrêt.
+Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MNQ actives (N1 + N2 + N3) dans **une seule cible nette MNQ**, et seule la différence avec la position du compte est envoyée ([Book, section 7](BOOK.md)). Le signal, la taille, les horaires et le PnL suivi pour la sleeve ne changent pas : la sleeve garde son état virtuel et sa règle d'arrêt.
 
-**Ce qui change pour S01 : son stop et sa cible.** Ils restent posés chez le broker, mais comme ordres stop et limite *indépendants*. Leur quantité est l'effet qu'aurait la sortie de S01 sur la position nette, recalculée chaque minute. Le sizing historique (1 à 4 contrats pour un risque d'environ 250 USD) est conservé.
+**Ce qui change pour N1 : son stop et sa cible.** Ils restent posés chez le broker, mais comme ordres stop et limite *indépendants*. Leur quantité est l'effet qu'aurait la sortie de N1 sur la position nette, recalculée chaque minute. Le sizing historique (1 à 4 contrats pour un risque d'environ 250 USD) est conservé.
 
-Exemple de mécanique, 31 janvier 2024. *Note du 15 novembre 2026 : ce trade S01 vient de l'ancien ledger `baseline_fixed`. La sleeve de cette fiche, référence du lock `eight_sleeve_equal_contract_reference_20261115`, ne trade pas ce jour-là. L'exemple reste valable pour la mécanique.* S02 est short depuis 10:37 (vente 1 à 17 294,50). À 14:41, S01 entre long (achat 1 à 17 430,00, stop 17 354,50) : la cible MNQ devient 0 et **le compte est plat**. Le stop de S01 reste pourtant posé, en vente stop de 1 à 17 354,50. À 15:01, il est touché : S01 sort, la cible redevient −1 (le short de S02) et la vente stop exécutée rétablit ce short. Un stop attaché à la position du compte n'aurait pas existé dans ce cas.
+Exemple de mécanique, 31 janvier 2024. *Note du 15 novembre 2026 : ce trade N1 vient de l'ancien ledger `baseline_fixed`. La sleeve de cette fiche, référence du lock `eight_sleeve_equal_contract_reference_20261115`, ne trade pas ce jour-là. L'exemple reste valable pour la mécanique.* N2 est short depuis 10:37 (vente 1 à 17 294,50). À 14:41, N1 entre long (achat 1 à 17 430,00, stop 17 354,50) : la cible MNQ devient 0 et **le compte est plat**. Le stop de N1 reste pourtant posé, en vente stop de 1 à 17 354,50. À 15:01, il est touché : N1 sort, la cible redevient −1 (le short de N2) et la vente stop exécutée rétablit ce short. Un stop attaché à la position du compte n'aurait pas existé dans ce cas.
 
 ## 8. Pseudocode de réimplémentation
 

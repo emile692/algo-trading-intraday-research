@@ -1,4 +1,6 @@
-# Fiche signal 03/09 — MNQ compression breakout
+# Fiche signal 03/10 — N3 · MNQ compression breakout
+
+*Code de la sleeve : **N3** (ancien code S03 ; renommage du 9 décembre 2026 : N = MNQ, G = MGC, B = MBT).*
 
 ## 1. Carte d'identité
 
@@ -84,9 +86,9 @@ Tick `0,25` = `0,50 USD`, point `2 USD`, commission `1,25 USD/côté`, un tick d
 
 ### 7.1 Exécution agrégée par instrument (depuis le 13 novembre 2026)
 
-Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MNQ actives (S01 + S02 + S03) dans **une seule cible nette MNQ**, et seule la différence avec la position du compte est envoyée ([Book, section 7](BOOK.md)). Le signal, la taille, les horaires et le PnL suivi pour la sleeve ne changent pas : la sleeve garde son état virtuel et sa règle d'arrêt.
+Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MNQ actives (N1 + N2 + N3) dans **une seule cible nette MNQ**, et seule la différence avec la position du compte est envoyée ([Book, section 7](BOOK.md)). Le signal, la taille, les horaires et le PnL suivi pour la sleeve ne changent pas : la sleeve garde son état virtuel et sa règle d'arrêt.
 
-Illustration : si S02 est long et que S03 passe short, la cible MNQ passe de +1 à 0. On vend 1 contrat, le compte est plat, et les deux sleeves continuent chacune leur suivi. Quand l'une d'elles sort, le compte reprend la position de l'autre. Ce cas s'est produit 23 jours entre janvier 2024 et mars 2026.
+Illustration : si N2 est long et que N3 passe short, la cible MNQ passe de +1 à 0. On vend 1 contrat, le compte est plat, et les deux sleeves continuent chacune leur suivi. Quand l'une d'elles sort, le compte reprend la position de l'autre. Ce cas s'est produit 23 jours entre janvier 2024 et mars 2026.
 
 ## 8. Pseudocode de réimplémentation
 
@@ -131,7 +133,7 @@ Sources : [résultats exécutés du vote sur MNQ v.0](../../research/signal_shee
 
 ## 11. Equity curves FS et OOS/validation
 
-![Equity curve nette du vote agrégé S03](assets/03_equity_curve.png)
+![Equity curve nette du vote agrégé N3](assets/03_equity_curve.png)
 
 Le panneau **FS** couvre tout l'historique depuis mai 2019 et repère le début de la validation réutilisée au 1er janvier 2024. Le panneau de droite redémarre à zéro sur cette seconde fenêtre, qui a été lue avant le gel et n'est donc pas un OOS vierge. La courbe provient des transitions réellement exécutées par la cible agrégée, pas d'une moyenne des PnL des 27 cellules.
 

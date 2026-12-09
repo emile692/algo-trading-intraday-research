@@ -11,17 +11,17 @@
     "ACTIVE_UNDER_REVIEW": "Active sleeve whose R0 or R3 alert fired (stop_rule_20261115): reinforced weekly monitoring, no automatic action, allocation unchanged."
   },
   "active_reference": {
-    "portfolio_id": "eight_sleeve_equal_contract_reference_20261121",
+    "portfolio_id": "nine_sleeve_equal_contract_reference_20261210",
     "status": "LOCKED_ACTIVE_REFERENCE",
     "canonical_lock": {
-      "path": "research/locked_eight_sleeve_portfolio_20261121/locked_eight_sleeve_config.json",
-      "sha256": "119d233dd3dafc64cb91855814f0b036c135d2c089cebedb0aa77d0ff9e2d87b"
+      "path": "research/locked_nine_sleeve_portfolio_20261210/locked_nine_sleeve_config.json",
+      "sha256": "fd3ab5bffa141f8a0db3f5043c60203cebd1a62f883553fed22c3ac0426c1d1c"
     },
-    "execution_rule": "strategy_registry/execution/netting_rule_20261121_r3.json",
+    "execution_rule": "strategy_registry/execution/netting_rule_20261210_r4.json",
     "protective_orders": [
-      "strategy_registry/execution/catastrophe_stop_20261121.json"
+      "strategy_registry/execution/catastrophe_stop_20261210.json"
     ],
-    "stop_rule": "strategy_registry/forward_monitoring/stop_rule_20261121.json",
+    "stop_rule": "strategy_registry/forward_monitoring/stop_rule_20261210.json",
     "under_review": {
       "mgc_volatility_breakout": "R0 2026-07-28 -> 2026-08-25, R3 2026-07-20 -> 2026-08-18 (retroactive application, 2026-11-15)",
       "mbt_rolling_range_breakout": "R3 2026-08-18 (retroactive application, 2026-11-15)",
@@ -32,6 +32,7 @@
       "mnq_orb_vwap_atr",
       "mnq_volatility_breakout",
       "mnq_compression_breakout",
+      "mnq_viewer_trend",
       "mgc_volatility_breakout",
       "mgc_gap_continuation",
       "mbt_rolling_range_breakout",
@@ -40,19 +41,36 @@
     ],
     "prospective_start_after": "2026-11-03",
     "superseded_reference": {
-      "portfolio_id": "eight_sleeve_equal_contract_reference_20261115",
-      "path": "research/locked_eight_sleeve_portfolio_20261115/locked_eight_sleeve_config.json",
-      "sha256": "c15346293dd1ba8316fa6c1cf28f754fd78416cdf31c97cc624aa613ce9e381a"
+      "portfolio_id": "eight_sleeve_equal_contract_reference_20261121",
+      "path": "research/locked_eight_sleeve_portfolio_20261121/locked_eight_sleeve_config.json",
+      "sha256": "119d233dd3dafc64cb91855814f0b036c135d2c089cebedb0aa77d0ff9e2d87b"
     },
-    "note": "This registry does not copy or modify the eight sleeve definitions; the linked canonical lock remains authoritative.",
+    "note": "This registry does not copy or modify the sleeve definitions; the linked canonical lock remains authoritative.",
     "earlier_superseded_references": [
       {
         "portfolio_id": "eight_sleeve_equal_contract_reference_20261103",
         "path": "research/locked_eight_sleeve_portfolio_20261103/locked_eight_sleeve_config.json",
         "sha256": "22e1b2fc67736f6b7f78164ebd88d953068fa873877b1bc01379d98d71e84dd3"
+      },
+      {
+        "portfolio_id": "eight_sleeve_equal_contract_reference_20261115",
+        "path": "research/locked_eight_sleeve_portfolio_20261115/locked_eight_sleeve_config.json",
+        "sha256": "c15346293dd1ba8316fa6c1cf28f754fd78416cdf31c97cc624aa613ce9e381a"
       }
     ],
-    "mnq_data": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet"
+    "mnq_data": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet",
+    "member_codes": {
+      "mnq_orb_vwap_atr": "N1",
+      "mnq_volatility_breakout": "N2",
+      "mnq_compression_breakout": "N3",
+      "mnq_viewer_trend": "N5",
+      "mgc_volatility_breakout": "G1",
+      "mgc_gap_continuation": "G2",
+      "mbt_rolling_range_breakout": "B1",
+      "mbt_trend_pullback_ma_structure": "B2",
+      "mbt_volatility_breakout": "B3"
+    },
+    "prospective_start_after_n5": "2026-12-09"
   },
   "forward_monitoring": [
     {
@@ -134,7 +152,8 @@
       "forward_start": "first MNQ session strictly after 2026-11-03",
       "review_N": 252,
       "allocation": 0,
-      "relationship": "Removed from the active book on 2026-11-03 (eight_sleeve_equal_contract_reference_20261103); reinstatement only by a new versioned decision after at least 252 shadow sessions."
+      "relationship": "Removed from the active book on 2026-11-03 (eight_sleeve_equal_contract_reference_20261103); reinstatement only by a new versioned decision after at least 252 shadow sessions.",
+      "code": "N4"
     }
   ],
   "supersession": [

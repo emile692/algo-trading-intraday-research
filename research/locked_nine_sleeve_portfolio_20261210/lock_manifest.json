@@ -1,0 +1,17 @@
+{
+  "portfolio_id": "nine_sleeve_equal_contract_reference_20261210",
+  "status": "LOCKED_ACTIVE_REFERENCE",
+  "files": {
+    "research/locked_nine_sleeve_portfolio_20261210/locked_nine_sleeve_config.json": "fd3ab5bffa141f8a0db3f5043c60203cebd1a62f883553fed22c3ac0426c1d1c",
+    "research/locked_nine_sleeve_portfolio_20261210/daily_pnl.csv": "edc94bb0187e5d730aa45751d0b95c96e09bb834306fc4fb5bfb51563cabe863",
+    "research/locked_nine_sleeve_portfolio_20261210/sleeve_manifest.csv": "25579364d47240560dc6b86688fb23f3513ed8865c7a3b96ecff8ec32bd46f7f",
+    "research/locked_nine_sleeve_portfolio_20261210/topstep_reference_metrics.csv": "e58364e0fb74926095135917fbc192a50d068c325bdefe4ccd8ae0454b659d92",
+    "research/locked_nine_sleeve_portfolio_20261210/sleeve_stop_rule_thresholds.csv": "615d8ed03e4b7b3d2a542bee935fc0b4050e6581f0c0ed9a7554a179a3324f9f",
+    "research/locked_nine_sleeve_portfolio_20261210/stop_rule_thresholds.csv": "b16a1b9182769e134982b1f5723f0e08e4eef59fd058e2ad761f56d8aae1cec5",
+    "research/locked_nine_sleeve_portfolio_20261210/r2_threshold_curve.csv": "500c9474d7601e22b87d94075480954e27055fe78c0a469d5f9c3ed69b67438d",
+    "research/locked_nine_sleeve_portfolio_20261210/netting_check.json": "f73e9694f77e5fe4e3c7a9d6e2330a08d6fe766062946dbc2e345aacfa7071d7",
+    "research/locked_nine_sleeve_portfolio_20261210/catastrophe_stop_check.json": "de23c7397943f603d42c9dd2bad01404c9024829e5f5a95d481810f5e9697a50",
+    "research/locked_nine_sleeve_portfolio_20261210/book_risk_comparison.csv": "5792ace5f1a9758cf9a35b331cfdea9f0858b43487b2e006963b8983b42a67cc",
+    "research/locked_nine_sleeve_portfolio_20261210/topstep_summary.csv": "28c15b1649e635fcd711ff9ed708398126a35c66123bc8ea3eeb76d4e6809600"
+  }
+}

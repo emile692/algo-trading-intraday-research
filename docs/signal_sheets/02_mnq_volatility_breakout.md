@@ -1,4 +1,6 @@
-# Fiche signal 02/09 — MNQ volatility breakout
+# Fiche signal 02/10 — N2 · MNQ volatility breakout
+
+*Code de la sleeve : **N2** (ancien code S02 ; renommage du 9 décembre 2026 : N = MNQ, G = MGC, B = MBT).*
 
 ## 1. Carte d'identité
 
@@ -78,9 +80,9 @@ Tick `0,25` = `0,50 USD`; point `2 USD`; commission `1,25 USD/côté`; slippage 
 
 ### 7.1 Exécution agrégée par instrument (depuis le 13 novembre 2026)
 
-Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MNQ actives (S01 + S02 + S03) dans **une seule cible nette MNQ**, et seule la différence avec la position du compte est envoyée ([Book, section 7](BOOK.md)). Le signal, la taille, les horaires et le PnL suivi pour la sleeve ne changent pas : la sleeve garde son état virtuel et sa règle d'arrêt.
+Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MNQ actives (N1 + N2 + N3) dans **une seule cible nette MNQ**, et seule la différence avec la position du compte est envoyée ([Book, section 7](BOOK.md)). Le signal, la taille, les horaires et le PnL suivi pour la sleeve ne changent pas : la sleeve garde son état virtuel et sa règle d'arrêt.
 
-Exemple réel, 27 juin 2024 : S02 passe long à 09:40 (achat 1 à 20 092,75). S01 entre long à 10:15 : la cible MNQ passe à +2 (achat 1 à 20 110,75, vente stop de 1 posée au stop de S01). Le stop de S01 est touché à 11:28 : la position revient à +1, celle de S02. S02 sort à 14:10 (vente 1 à 20 022,50). Le PnL MNQ du jour (−390,50 USD) est exactement la somme de S01 et S02.
+Exemple réel, 27 juin 2024 : N2 passe long à 09:40 (achat 1 à 20 092,75). N1 entre long à 10:15 : la cible MNQ passe à +2 (achat 1 à 20 110,75, vente stop de 1 posée au stop de N1). Le stop de N1 est touché à 11:28 : la position revient à +1, celle de N2. N2 sort à 14:10 (vente 1 à 20 022,50). Le PnL MNQ du jour (−390,50 USD) est exactement la somme de N1 et N2.
 
 ## 8. Pseudocode de réimplémentation
 
@@ -125,7 +127,7 @@ Sources : [résultats exécutés du vote sur MNQ v.0](../../research/signal_shee
 
 ## 11. Equity curves FS et OOS/validation
 
-![Equity curve nette du vote agrégé S02](assets/02_equity_curve.png)
+![Equity curve nette du vote agrégé N2](assets/02_equity_curve.png)
 
 Le panneau **FS** couvre tout l'historique et repère le début de la validation réutilisée au 1er janvier 2024. Le panneau de droite redémarre à zéro sur cette seconde fenêtre. La courbe provient des transitions réellement exécutées par la cible agrégée, pas d'une moyenne des PnL des 42 cellules.
 

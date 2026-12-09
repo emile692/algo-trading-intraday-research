@@ -1,5 +1,7 @@
 # Référence opérationnelle — huit sleeves equal-contract
 
+> **Remplacée le 9 décembre 2026** (en vigueur le 10 décembre) par `nine_sleeve_equal_contract_reference_20261210` : les mêmes huit sleeves plus N5 `mnq_viewer_trend`. Voir [`ACTIVE_BOOK_20261210.md`](ACTIVE_BOOK_20261210.md). Ce document reste la description du lock du 21 novembre ; les codes S01–S09 y sont devenus N1–N4, G1–G2, B1–B3.
+
 Date de référence : **21 novembre 2026**. Statut : **LOCKED_ACTIVE_REFERENCE**. Identifiant : `eight_sleeve_equal_contract_reference_20261121`.
 
 > **Relock du 21 novembre 2026 : données MNQ `v.0`.** Il remplace `eight_sleeve_equal_contract_reference_20261115`. Seule la donnée MNQ change : `MNQ.c.0` est remplacé par `MNQ.v.0`, le contrat le plus échangé, celui que trade la production. La série est ajustée en arrière de l'écart de roll et figée dans `data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet`, sur la même fenêtre que le lock précédent. `c.0` posait trois problèmes :

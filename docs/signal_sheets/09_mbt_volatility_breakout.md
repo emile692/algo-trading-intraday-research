@@ -1,4 +1,6 @@
-# Fiche signal 09/09 — MBT volatility breakout
+# Fiche signal 09/10 — B3 · MBT volatility breakout
+
+*Code de la sleeve : **B3** (ancien code S09 ; renommage du 9 décembre 2026 : N = MNQ, G = MGC, B = MBT).*
 
 ## 1. Carte d'identité
 
@@ -64,9 +66,9 @@ Tick `5` points = `0,50 USD`, point `0,10 USD`, commission `1,41 USD/côté`, sl
 
 ### 7.1 Exécution agrégée par instrument (depuis le 13 novembre 2026)
 
-Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MBT (S07 + S08 + S09) dans **une seule cible nette MBT**, de −3 à +3 contrats ([Book, section 7](BOOK.md)). Signal, taille et PnL suivi inchangés.
+Cette sleeve n'est plus envoyée seule. Sa position s'additionne à celles des autres sleeves MBT (B1 + B2 + B3) dans **une seule cible nette MBT**, de −3 à +3 contrats ([Book, section 7](BOOK.md)). Signal, taille et PnL suivi inchangés.
 
-Exemple réel, 1er mars 2024 : S08 passe long à 09:46 (achat 1 à 62 520). S09 passe short à 10:39 : la cible nette revient à 0, on vend 1 à 62 210 et le compte est plat. S08 sort à 11:01 : la cible devient −1, on vend 1 à 62 075. S08 repasse long à 12:46 : la cible revient à 0. S09 sort à 13:42 : la cible devient +1. Flatten à 16:08. Les sleeves gardent chacune leur PnL, mais le compte n'est jamais long et short à la fois.
+Exemple réel, 1er mars 2024 : B2 passe long à 09:46 (achat 1 à 62 520). B3 passe short à 10:39 : la cible nette revient à 0, on vend 1 à 62 210 et le compte est plat. B2 sort à 11:01 : la cible devient −1, on vend 1 à 62 075. B2 repasse long à 12:46 : la cible revient à 0. B3 sort à 13:42 : la cible devient +1. Flatten à 16:08. Les sleeves gardent chacune leur PnL, mais le compte n'est jamais long et short à la fois.
 
 **Limite Topstep.** Un MBT compte pour 1 lot. Au premier palier XFA (2 lots), deux sleeves MBT dans le même sens remplissent déjà la limite : une troisième entrée, MBT ou micro, est réduite ou refusée tant que la place n'est pas libérée ([Book, exemple 5](BOOK.md)).
 

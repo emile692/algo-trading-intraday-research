@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0",
+  "portfolio_id": "nine_sleeve_equal_contract_reference_20261210",
+  "status": "LOCKED_ACTIVE_REFERENCE",
+  "decision_date": "2026-12-09",
+  "effective_from_session": "2026-12-10",
+  "decision_authority": "explicit user decision of 2026-12-09: 'il faut que tu figes cette strat, on va l'intégrer dès demain si possible au book' (strategy of the Algovibes video, sized like N1 at 250 USD: 'relance avec 250 USD'); integrated without a shadow period",
+  "supersedes_active_reference": "eight_sleeve_equal_contract_reference_20261121",
+  "superseded_reference_retained_for_audit": "research/locked_eight_sleeve_portfolio_20261121",
+  "changes_vs_superseded": [
+    "N5 mnq_viewer_trend (frozen spec strategy_registry/frozen_strategies/n5_mnq_viewer_trend_250.json) added with one copy, 250 USD risk sizing like N1",
+    "the eight existing sleeves, their sources, data and thresholds are unchanged",
+    "naming: N1..N5 (MNQ), G1..G2 (MGC), B1..B3 (MBT); legacy S01..S09 codes kept in sleeve_manifest.csv; technical sleeve ids unchanged",
+    "netting: MNQ = N1 + N2 + N3 + N5 (netting_rule_20261210_r4)"
+  ],
+  "naming": {
+    "mnq_orb_vwap_atr": {
+      "code": "N1",
+      "legacy_code": "S01"
+    },
+    "mnq_volatility_breakout": {
+      "code": "N2",
+      "legacy_code": "S02"
+    },
+    "mnq_compression_breakout": {
+      "code": "N3",
+      "legacy_code": "S03"
+    },
+    "mnq_atr_trend_flip": {
+      "code": "N4",
+      "legacy_code": "S04"
+    },
+    "mnq_viewer_trend": {
+      "code": "N5",
+      "legacy_code": "-"
+    },
+    "mgc_volatility_breakout": {
+      "code": "G1",
+      "legacy_code": "S05"
+    },
+    "mgc_gap_continuation": {
+      "code": "G2",
+      "legacy_code": "S06"
+    },
+    "mbt_rolling_range_breakout": {
+      "code": "B1",
+      "legacy_code": "S07"
+    },
+    "mbt_trend_pullback_ma_structure": {
+      "code": "B2",
+      "legacy_code": "S08"
+    },
+    "mbt_volatility_breakout": {
+      "code": "B3",
+      "legacy_code": "S09"
+    }
+  },
+  "allocation_family": "equal_contract",
+  "mapping": {
+    "mnq_orb_vwap_atr": 1,
+    "mnq_volatility_breakout": 1,
+    "mnq_compression_breakout": 1,
+    "mnq_viewer_trend": 1,
+    "mgc_volatility_breakout": 1,
+    "mgc_gap_continuation": 1,
+    "mbt_rolling_range_breakout": 1,
+    "mbt_trend_pullback_ma_structure": 1,
+    "mbt_volatility_breakout": 1
+  },
+  "portfolio_rule": "sum the executable PnL of one copy of each frozen sleeve (N1 and N5 at their native risk-sized 250 USD contracts, the others 1 contract); no fractional scaling",
+  "mnq_data": {
+    "path": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet",
+    "sha256": "6f16e1878db9fdb6071e25ec2eba29ce4bfc9a502541feace2f688f713639516",
+    "metadata": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.metadata.json",
+    "builder": "research/mnq_v0_relock_20261121/build_v0_sleeves.py"
+  },
+  "sleeve_sources": {
+    "mnq_orb_vwap_atr": {
+      "type": "frozen_atr_vote_ensemble",
+      "definition": "ORB15 long-only + continuous VWAP; ATR vote of 18 sub-models ATR {14,16,18} x q_low {20,25,30} x q_high {80,85}, thresholds calibrated on IS 2019-05-05 -> 2024-02-27 only, trade when >= 9 of 18 votes; stop OR_low - 2 ticks, target 2R, exit 16:00; 0.5 % of 50 000 USD risk, 1-4 contracts",
+      "signal_sheet": "docs/signal_sheets/01_mnq_orb_vwap_atr.md",
+      "execution_requirement": "use thresholds_is.csv as frozen (calibrated on c.0 IS, copied unchanged); never recalibrate",
+      "thresholds_is": "research/signal_sheet_01_atr18_v0/thresholds_is.csv",
+      "thresholds_is_sha256": "5e2ff402faa5ada136c70ef1a677a52738f95d7357feee67830c73a1fc62fb94",
+      "data": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet",
+      "data_sha256": "6f16e1878db9fdb6071e25ec2eba29ce4bfc9a502541feace2f688f713639516",
+      "rebuilt_by": "research/mnq_v0_relock_20261121/build_v0_sleeves.py",
+      "daily_source": "research/signal_sheet_01_atr18_v0/daily_results.csv",
+      "daily_source_sha256": "705e64e205fb65151b859bf14ba978b654170c18e06927904dbec9244e75900d",
+      "trades": "research/signal_sheet_01_atr18_v0/trades.csv",
+      "trades_sha256": "f1cebc850627063234be6e4a380eacdb30d9ad015cfc977da27ad0525320ccc3",
+      "summary": "research/signal_sheet_01_atr18_v0/summary.json",
+      "summary_sha256": "d6ff0aee4cfdcf21d4cb564ab6c7b5a8ebb6e589474df724a48f0e831b7798e9",
+      "c0_source_retained": "research/signal_sheet_01_atr18/daily_results.csv"
+    },
+    "mnq_volatility_breakout": {
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/volatility_breakout_42.json",
+      "ensemble_manifest_sha256": "e3e912add4f77be6af7797904635a8b70a8ec7579c3d722215a4de4580c50fb9",
+      "data": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet",
+      "data_sha256": "6f16e1878db9fdb6071e25ec2eba29ce4bfc9a502541feace2f688f713639516",
+      "rebuilt_by": "research/mnq_v0_relock_20261121/build_v0_sleeves.py",
+      "daily_source": "research/signal_sheet_02_cluster_v0/daily_results.csv",
+      "daily_source_sha256": "474ae7174e54bcc9bd5fa298b333cc37fec7f272ae5e13be3610a0767aa19ce0",
+      "trades": "research/signal_sheet_02_cluster_v0/trades.csv",
+      "trades_sha256": "9e887822e816c025865210c6dba71374c05a21a9758767fce71230df9692eab3",
+      "summary": "research/signal_sheet_02_cluster_v0/summary.json",
+      "summary_sha256": "ee1ec225789cc0f21232add04fdc6742b57e7e78e7d7b6bba3ab19a168cc9cf4",
+      "c0_source_retained": "research/signal_sheet_02_cluster/daily_results.csv"
+    },
+    "mnq_compression_breakout": {
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/mnq_compression_breakout_vote_27.json",
+      "ensemble_manifest_sha256": "4666855d602f315eb2d87ce465e7ab1b261b3d1dd58f3e174761f59783425b63",
+      "data": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet",
+      "data_sha256": "6f16e1878db9fdb6071e25ec2eba29ce4bfc9a502541feace2f688f713639516",
+      "rebuilt_by": "research/mnq_v0_relock_20261121/build_v0_sleeves.py",
+      "daily_source": "research/signal_sheet_03_cluster_v0/daily_results.csv",
+      "daily_source_sha256": "11cda36872bdb6ba55741f1e5ba1e9adf78566aa2ae421805e330a45133eea57",
+      "trades": "research/signal_sheet_03_cluster_v0/trades.csv",
+      "trades_sha256": "774b2c62b102fbb323d1829c75ad569b35eea261b996973a330dd0d0d7b4f1c6",
+      "summary": "research/signal_sheet_03_cluster_v0/summary.json",
+      "summary_sha256": "f7bbcd1e47b8657df5bada3dc74f7b338f07caacbf548f37279b9517100c3bb0",
+      "c0_source_retained": "research/signal_sheet_03_cluster/daily_results.csv"
+    },
+    "mgc_volatility_breakout": {
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/mgc_volatility_breakout_vote_9.json",
+      "ensemble_manifest_sha256": "a299d91d77e9303346f4d34c100378ad9bb08ae7646a22849a159ded9a559b3b",
+      "daily_source": "research/signal_sheet_05_cluster/daily_results.csv",
+      "daily_source_sha256": "43e93351ea86bdcbeb6caf767868bf1458092b5b37a1ca31bf9a62b9909b579b"
+    },
+    "mgc_gap_continuation": {
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/mgc_gap_continuation_vote_9.json",
+      "ensemble_manifest_sha256": "db0d016fb314d416bd18ce7a9eeecd01f3c62e435a227f455e5ffa7cb75e04a9",
+      "daily_source": "research/signal_sheet_06_cluster/daily_results.csv",
+      "daily_source_sha256": "a2ceb550e1ad4e74c6f68c00ddd44697e9474c387c886a2c1bd93ab97e608acb"
+    },
+    "mbt_rolling_range_breakout": {
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/mbt_rolling_range_breakout_vote_6.json",
+      "ensemble_manifest_sha256": "d498bb725d38abdff133ee946917eddf09beb94bc3d961a92f18437cdc2b21b2",
+      "daily_source": "research/signal_sheet_07_cluster/daily_results.csv",
+      "daily_source_sha256": "d797c8004a08c647afa9d39b8ebeccb5258dccd61c6f43c3c85c7a4f7eefebbd"
+    },
+    "mbt_trend_pullback_ma_structure": {
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/mbt_trend_pullback_ma_structure_vote_9.json",
+      "ensemble_manifest_sha256": "ebad020847e81698a42fc75c93bb2d1d6d06f17e96916239fc86d29df82b0fa0",
+      "daily_source": "research/signal_sheet_08_cluster/daily_results.csv",
+      "daily_source_sha256": "2578a707add8d201277850e43d97d00b9dd7ad97bc77f7a733f24acc5340556a"
+    },
+    "mbt_volatility_breakout": {
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/mbt_volatility_breakout_vote_12.json",
+      "ensemble_manifest_sha256": "03dc629dde4b389f6745351799c796938f98383a49a95607fadc2045225fee87",
+      "daily_source": "research/signal_sheet_09_cluster/daily_results.csv",
+      "daily_source_sha256": "f66702c10f72a376a408b6de427a96dc2126b80bd9888d57d872174d64e3fbbf"
+    },
+    "mnq_viewer_trend": {
+      "type": "frozen_rule_risk_sized",
+      "code": "N5",
+      "specification": "strategy_registry/frozen_strategies/n5_mnq_viewer_trend_250.json",
+      "specification_sha256": "bcaeadfe21d88e3799c032d51c7c489cd701ff99d36b13749b43f4d9dc88ec07",
+      "signal_sheet": "docs/signal_sheets/10_mnq_viewer_trend.md",
+      "reference_engine": "research/signal_sheet_10_n5_viewer_trend/n5_core.py",
+      "reference_engine_sha256": "928079170ed1a9948a60663d3e909c7f0d26c5629068454ab70af92f496746fc",
+      "builder": "research/signal_sheet_10_n5_viewer_trend/build_n5.py",
+      "builder_sha256": "9faaf54e9e8a5dfa60cd2dc4363068bc94647d3985d411523570a1ff2ec34bb9",
+      "data": "data/downloaded/MNQ_v_0_1m_20190501_20261120.parquet",
+      "data_sha256": "722338453215a5844ac22543371edad9dcaf92477fc983aaa79def77cd9bc74c",
+      "data_note": "unadjusted MNQ.v.0 (actual traded prices); the book's intraday paths shift N5 prices by the roll offset of their contract onto the back-adjusted file (PnL unchanged)",
+      "daily_source": "research/signal_sheet_10_n5_viewer_trend/daily_results.csv",
+      "daily_source_sha256": "901c6eac4953104bbcb82461e6ff5ccc7338f5be16d8fff65023642f88f1e49e",
+      "trades": "research/signal_sheet_10_n5_viewer_trend/trades.csv",
+      "trades_sha256": "95b9ca92b88f4ebdb5923837c64a347e907b56e0d7c3f48c22d21aa124629f0e",
+      "stop_path": "research/signal_sheet_10_n5_viewer_trend/stop_path.csv",
+      "stop_path_sha256": "4b111274414cc684f64915fbf57702d8b6ec1fa1f2434c6febfaf7c791e994aa",
+      "summary": "research/signal_sheet_10_n5_viewer_trend/summary.json",
+      "summary_sha256": "670e5077cd46b661c1ba79162400e2a08b3954ce3012482613b5d11a0f5513cd",
+      "execution_requirement": "resting stop order at the broker, price replaced after each 5-minute close when the trailing level moves; size floor(250 / (R x 2)) contracts, 0 = no order but the virtual trade runs"
+    }
+  },
+  "shadow_sleeves": {
+    "mnq_atr_trend_flip": {
+      "status": "SHADOW_FORWARD_ONLY",
+      "allocation": 0,
+      "type": "frozen_vote_ensemble",
+      "ensemble_manifest": "strategy_registry/psf_mnq/frozen_ensembles/mnq_atr_trend_flip_vote_9.json",
+      "ensemble_manifest_sha256": "25f751eb91b8ab39eda06e6d79084397ba34f79364f702f39211d65f97f83325",
+      "daily_source": "research/signal_sheet_04_cluster_v0/daily_results.csv",
+      "daily_source_sha256": "b09c81d744472936ed82a54a8cfd0c5355c22e44492c7f1e29fef92dc4a03d3b",
+      "removal_reason": "forward replay loss of 6,363.5 USD on 2026-03-20 -> 2026-10-02 (141 sessions), about twice its worst 141-session window since 2019; largest risk contributor after S02 (30 %) and correlated 0.57 with mnq_volatility_breakout",
+      "evidence": "research/frozen_vote_forward_replay_20261101/forward_sleeve_comparison.csv",
+      "data": "data/processed/parquet/MNQ_v_0_adj_1m_20190505_20260320.parquet",
+      "c0_source_retained": "research/signal_sheet_04_cluster/daily_results.csv"
+    }
+  },
+  "calendar": {
+    "rule": "union of the instruments' session calendars; a sleeve is 0 on a union session its instrument does not trade",
+    "window": [
+      "2024-01-02",
+      "2026-03-19"
+    ],
+    "sessions": 572,
+    "note": "same 572 sessions as the 2026-11-21 lock"
+  },
+  "book_window_metrics": {
+    "net_pnl_usd": 46952.46000000001,
+    "daily_sharpe": 2.0994013424877234,
+    "worst_day_usd": -1655.9599999999998,
+    "max_close_drawdown_usd": -5462.199999999979,
+    "max_intraday_drawdown_usd": -5972.099999999969
+  },
+  "topstep_reference": {
+    "account": "Trading Combine 50K",
+    "rules": {
+      "profit_target_usd": 3000.0,
+      "mll_usd": 2000.0,
+      "consistency": 0.55
+    },
+    "method": "moving_block_bootstrap_pooled_blocks_3_5_10_20",
+    "seed": 20261004,
+    "paths": 8000,
+    "window": [
+      "2024-01-02",
+      "2026-03-19"
+    ],
+    "path_sampler": "sessions of the union calendar where at least one of the nine active sleeves trades",
+    "horizon_35d": {
+      "pass_probability": 0.416,
+      "mll_probability": 0.44525,
+      "expiry_probability": 0.13875,
+      "median_days_to_pass": 17.5
+    },
+    "horizon_60d": {
+      "pass_probability": 0.5065,
+      "mll_probability": 0.46575,
+      "expiry_probability": 0.02775,
+      "median_days_to_pass": 20.0
+    }
+  },
+  "comparison_same_paths": {
+    "sampler": "the 2026-11-21 lock's sessions (published PASS reproduced exactly first)",
+    "eight_20261121": {
+      "horizon_35d": {
+        "pass_probability": 0.307375,
+        "mll_probability": 0.382,
+        "expiry_probability": 0.310625,
+        "median_days_to_pass": 22.0
+      },
+      "horizon_60d": {
+        "pass_probability": 0.453125,
+        "mll_probability": 0.4585,
+        "expiry_probability": 0.088375,
+        "median_days_to_pass": 28.0
+      },
+      "risk": {
+        "net_pnl_usd": 31639.460000000003,
+        "daily_sharpe": 1.7821988750809856,
+        "worst_day_usd": -1655.9599999999998,
+        "worst_5_days_usd": -6169.300000000007,
+        "longest_losing_day_streak": 11,
+        "max_intraday_drawdown_usd": -6088.899999999943,
+        "worst_intraday_pnl_from_day_start_usd": -1700.05
+      }
+    },
+    "nine_20261210": {
+      "horizon_35d": {
+        "pass_probability": 0.420875,
+        "mll_probability": 0.441875,
+        "expiry_probability": 0.13725,
+        "median_days_to_pass": 18.0
+      },
+      "horizon_60d": {
+        "pass_probability": 0.498625,
+        "mll_probability": 0.474,
+        "expiry_probability": 0.027375,
+        "median_days_to_pass": 20.0
+      }
+    },
+    "file": "research/locked_nine_sleeve_portfolio_20261210/topstep_summary.csv"
+  },
+  "sleeve_stop_rule": {
+    "metric": "sum of net daily PnL over the last 126 sessions of the sleeve's own calendar",
+    "threshold": "minimum of the same rolling sum over the sleeve's frozen history (worse than anything already seen)",
+    "action": "the sleeve moves to SHADOW_FORWARD_ONLY in a new versioned lock; no retuning",
+    "reinstatement": "only by a new versioned decision after at least 252 shadow sessions",
+    "registered_on": "2026-11-03",
+    "thresholds": "research/locked_nine_sleeve_portfolio_20261210/sleeve_stop_rule_thresholds.csv",
+    "r2_r3": "research/locked_nine_sleeve_portfolio_20261210/stop_rule_thresholds.csv",
+    "r2_curve": "research/locked_nine_sleeve_portfolio_20261210/r2_threshold_curve.csv",
+    "note": "eight sleeves and Book 8 unchanged from the 2026-11-21 lock; N5 and Book 9 computed with the same rules on histories ending 2026-03-19 (MNQ calendar), dedicated seed"
+  },
+  "execution_rule": "strategy_registry/execution/netting_rule_20261210_r4.json",
+  "netting_check": "research/locked_nine_sleeve_portfolio_20261210/netting_check.json",
+  "catastrophe_stop_check": "research/locked_nine_sleeve_portfolio_20261210/catastrophe_stop_check.json",
+  "governance": {
+    "no_retuning": true,
+    "whole_contracts_only": true,
+    "pass_rate_optimization_performed": false,
+    "sleeve_definition_change": "N5 added; the eight existing sleeves unchanged",
+    "prospective_start_after": "2026-11-03",
+    "prospective_start_note": "unchanged from the 2026-11-03 lock: no session after 2026-10-02 had been loaded when this lock was made, and every sleeve definition predates 2026-11-03; consistent with audit_20261115/preregistration.md (P)",
+    "data_discipline": "same window as the 2026-11-15 lock: nothing after 2026-03-20 09:29 ET was used; the windows of audit_20261115 options (O) and (P) stay unread on v.0",
+    "known_issue": "mbt_volatility_breakout vote is flat on its legacy OOS window (Sharpe -0.040) despite positive cells; flagged for review",
+    "caveat": "The 2024-01-02 -> 2026-03-19 window and the 2026-03-20 -> 2026-10-02 window were both inspected before this lock; Topstep figures are retrospective bootstrap estimates, not validations.",
+    "data_note": "v.0 back-adjusted prices before each roll are shifted by the cumulated roll spreads: price levels in the MNQ ledgers before 2026-03 are not traded prices; PnL in points is exact",
+    "prospective_start_after_n5": "2026-12-09",
+    "n5_caveat": "N5's parameters were chosen by the video's author on 2020-2025: the lock window 2024-01-02 -> 2026-03-19 is in-sample for N5; N5 enters without a shadow period by explicit user decision",
+    "n5_data_discipline": "N5 sessions up to 2026-11-19 were read (replication, positioning) before this lock"
+  },
+  "n5_reference_metrics": {
+    "full": {
+      "start": "2019-05-06",
+      "end": "2026-11-19",
+      "sessions": 1948,
+      "virtual_trades": 1652,
+      "executed_trades": 1562,
+      "skipped_zero_contract": 90,
+      "net_pnl_usd": 50213.5,
+      "sharpe_daily_usd": 1.435665666422925,
+      "max_drawdown_usd": -3944.5,
+      "worst_day_usd": -677.5,
+      "profit_factor": 1.317675267531498,
+      "win_rate_pct": 39.56466069142125,
+      "mean_contracts": 2.6619718309859155,
+      "max_contracts": 25,
+      "total_r_virtual": 233.2256582636934,
+      "win_rate_r_pct": 39.346246973365616
+    },
+    "author_search_2020_2025": {
+      "start": "2020-01-01",
+      "end": "2025-12-31",
+      "sessions": 1548,
+      "virtual_trades": 1357,
+      "executed_trades": 1308,
+      "skipped_zero_contract": 49,
+      "net_pnl_usd": 37994.5,
+      "sharpe_daily_usd": 1.3559974265504937,
+      "max_drawdown_usd": -3944.5,
+      "worst_day_usd": -677.5,
+      "profit_factor": 1.2849049741861223,
+      "win_rate_pct": 38.91437308868502,
+      "mean_contracts": 2.3631498470948014,
+      "max_contracts": 16,
+      "total_r_virtual": 169.46348765730806,
+      "win_rate_r_pct": 38.614591009579954
+    },
+    "pre2020": {
+      "start": "2019-05-06",
+      "end": "2019-12-31",
+      "sessions": 171,
+      "virtual_trades": 124,
+      "executed_trades": 124,
+      "skipped_zero_contract": 0,
+      "net_pnl_usd": 2262.5,
+      "sharpe_daily_usd": 0.7131730709640672,
+      "max_drawdown_usd": -3636.5,
+      "worst_day_usd": -592.0,
+      "profit_factor": 1.1503921829300718,
+      "win_rate_pct": 39.516129032258064,
+      "mean_contracts": 7.298387096774194,
+      "max_contracts": 25,
+      "total_r_virtual": 9.494078114381507,
+      "win_rate_r_pct": 39.516129032258064
+    },
+    "author_holdout_2026": {
+      "start": "2026-01-01",
+      "end": "2026-11-19",
+      "sessions": 229,
+      "virtual_trades": 171,
+      "executed_trades": 130,
+      "skipped_zero_contract": 41,
+      "net_pnl_usd": 9956.5,
+      "sharpe_daily_usd": 2.6386598258392553,
+      "max_drawdown_usd": -1343.5,
+      "worst_day_usd": -433.0,
+      "profit_factor": 2.030373589982407,
+      "win_rate_pct": 46.15384615384615,
+      "mean_contracts": 1.2461538461538462,
+      "max_contracts": 3,
+      "total_r_virtual": 54.2680924920038,
+      "win_rate_r_pct": 45.02923976608187
+    },
+    "lock_window_2024_2026_03": {
+      "start": "2024-01-02",
+      "end": "2026-03-19",
+      "sessions": 571,
+      "virtual_trades": 466,
+      "executed_trades": 428,
+      "skipped_zero_contract": 38,
+      "net_pnl_usd": 15313.0,
+      "sharpe_daily_usd": 1.5709589462093587,
+      "max_drawdown_usd": -1920.5,
+      "worst_day_usd": -664.0,
+      "profit_factor": 1.3691480642206257,
+      "win_rate_pct": 39.953271028037385,
+      "mean_contracts": 1.911214953271028,
+      "max_contracts": 8,
+      "total_r_virtual": 77.12930973978698,
+      "win_rate_r_pct": 39.69957081545064
+    },
+    "history_to_lock_cut": {
+      "start": "2019-05-06",
+      "end": "2026-03-19",
+      "sessions": 1774,
+      "virtual_trades": 1518,
+      "executed_trades": 1461,
+      "skipped_zero_contract": 57,
+      "net_pnl_usd": 42411.5,
+      "sharpe_daily_usd": 1.3253423033528955,
+      "max_drawdown_usd": -3944.5,
+      "worst_day_usd": -677.5,
+      "profit_factor": 1.2820382377389858,
+      "win_rate_pct": 39.15126625598905,
+      "mean_contracts": 2.761122518822724,
+      "max_contracts": 25,
+      "total_r_virtual": 191.47075084427448,
+      "win_rate_r_pct": 39.064558629776016
+    },
+    "after_lock_cut": {
+      "start": "2026-03-20",
+      "end": "2026-11-19",
+      "sessions": 174,
+      "virtual_trades": 134,
+      "executed_trades": 101,
+      "skipped_zero_contract": 33,
+      "net_pnl_usd": 7802.0,
+      "sharpe_daily_usd": 2.6253225719415076,
+      "max_drawdown_usd": -1343.5,
+      "worst_day_usd": -433.0,
+      "profit_factor": 2.0144984071256746,
+      "win_rate_pct": 45.54455445544555,
+      "mean_contracts": 1.2277227722772277,
+      "max_contracts": 3,
+      "total_r_virtual": 41.7549074194189,
+      "win_rate_r_pct": 42.53731343283582
+    }
+  },
+  "locked_inputs": {
+    "superseded_lock_manifest": {
+      "path": "research/locked_eight_sleeve_portfolio_20261121/lock_manifest.json",
+      "sha256": "9be4d6a7d58c1fecf338d31cb9e1cc638670c8a3d68f58f36f11071577154f67"
+    },
+    "superseded_relock_script": {
+      "path": "research/locked_eight_sleeve_portfolio_20261121/relock_eight_sleeves_20261121.py",
+      "sha256": "c0dde72bca8e63c4ce6025600f388945ac50dfbc8bce35676016dd678b8944b2"
+    },
+    "aggregator": {
+      "path": "src/portfolio/aggregator.py",
+      "sha256": "2fa0dd361d4325f8f6f452c6fc6f1f6df59bbc7d9fa4d130a84cc662b26926b3"
+    },
+    "this_script": {
+      "path": "research/locked_nine_sleeve_portfolio_20261210/relock_nine_sleeves_20261210.py",
+      "sha256": "546a90f5da71580d9d59fd18af3cc2b1fdc5aa9563555233b0d8daa76eee0ab2"
+    }
+  }
+}

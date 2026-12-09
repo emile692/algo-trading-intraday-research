@@ -21,11 +21,16 @@ def test_rule_is_k3_and_carried_over_to_the_active_portfolio():
     rule, registry = _rule(), json.loads(REGISTRY.read_text(encoding="utf-8"))
     assert rule["status"] == "ACTIVE_PROTECTIVE_ORDER"
     assert rule["rule"]["k"] == 3.0
-    assert rule["applies_to_portfolio"] == registry["active_reference"]["superseded_reference"]["portfolio_id"]
+    # Since 2026-12-10 it is attached to the nine-sleeve lock (catastrophe_stop_20261210.json): walk the chain.
     active = json.loads((ROOT / registry["active_reference"]["protective_orders"][0]).read_text(encoding="utf-8"))
-    assert active["rule"] == rule["rule"] and active["supersedes"]["rule_id"] == rule["rule_id"]
+    assert active["rule"] == rule["rule"]
     assert active["applies_to_portfolio"] == registry["active_reference"]["portfolio_id"]
     assert active["execution_rule"] == registry["active_reference"]["execution_rule"]
+    node = active
+    while node["supersedes"]["rule_id"] != rule["rule_id"]:
+        node = json.loads((ROOT / node["supersedes"]["path"]).read_text(encoding="utf-8"))
+        assert node["rule"] == rule["rule"]
+    assert node["supersedes"]["sha256"] == hashlib.sha256(RULE.read_bytes()).hexdigest()
 
 
 def test_evidence_files_are_unchanged():
