@@ -1,0 +1,47 @@
+{
+  "seed": 20261209,
+  "central": {
+    "breakout": 8,
+    "er_len": 10,
+    "er_min": 0.4,
+    "ma_len": 50,
+    "noise_days": 14,
+    "noise_mult": 1.0,
+    "atr_len": 14,
+    "stop_mult": 2.0,
+    "trail_mult": 3.5,
+    "first_signal_close": 580,
+    "last_signal_close": 900,
+    "flat_time": 955,
+    "slippage_ticks": 1.0,
+    "commission_usd": "aucun"
+  },
+  "pbo": {
+    "MNQ": {
+      "pbo": 0.23809523809523808,
+      "splits": 252,
+      "configs": 729,
+      "median_logit": 0.7828840975306252,
+      "months": 83,
+      "start": "2020-01",
+      "end": "2026-11"
+    },
+    "NQ": {
+      "pbo": 0.31746031746031744,
+      "splits": 252,
+      "configs": 729,
+      "median_logit": 0.4197763311968393,
+      "months": 190,
+      "start": "2010-06",
+      "end": "2026-03"
+    },
+    "NQ_2020_plus": {
+      "pbo": 0.373015873015873,
+      "splits": 252,
+      "configs": 729,
+      "median_logit": 0.5980352321762573,
+      "months": 75
+    }
+  },
+  "runtime_s": 199.8
+}

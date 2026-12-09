@@ -1,0 +1,110 @@
+{
+  "candidate_pnl_off_union_calendar_usd": 0.0,
+  "lock_window_V200": {
+    "pnl_usd": 12536.78571428574,
+    "sharpe": 1.7057896906017445,
+    "max_dd_usd": -1394.5714285714275,
+    "corr_vs_S02": 0.3309762233181592,
+    "corr_vs_book": 0.2649295792666441,
+    "pnl_on_book_worst_20_days": -157.69642857142753,
+    "trades": 397,
+    "mean_contracts": 1.5541561712846348
+  },
+  "lock_window_V250": {
+    "pnl_usd": 15438.00000000003,
+    "sharpe": 1.5827156879009747,
+    "max_dd_usd": -1903.017857142826,
+    "worst_day_usd": -663.3928571428623,
+    "corr_vs_S02": 0.32995742288333224,
+    "corr_vs_book": 0.25944336274552154,
+    "pnl_on_book_worst_20_days": -947.875,
+    "trades": 428,
+    "mean_contracts": 1.911214953271028
+  },
+  "lock_window": {
+    "corr_V_vs_book_ex_V": 0.37806331657569614,
+    "corr_V_vs_mnq_block": 0.5431926443607552,
+    "V_pnl_on_book_worst_20_days": -2372.357142857145,
+    "V_pnl_lock_window": 6375.0714285714275
+  },
+  "forward_window": {
+    "S02": {
+      "pnl_usd": 170.0,
+      "sharpe": 0.06195652609629304,
+      "max_dd_usd": -3065.5,
+      "worst_day_usd": -1334.0,
+      "active_days_pct": 53.284671532846716,
+      "pnl_over_dd": 0.055455879954330455
+    },
+    "S03": {
+      "pnl_usd": 250.0,
+      "sharpe": 0.5093895741712259,
+      "max_dd_usd": -852.5,
+      "worst_day_usd": -191.5,
+      "active_days_pct": 28.467153284671532,
+      "pnl_over_dd": 0.2932551319648094
+    },
+    "S04 (shadow)": {
+      "pnl_usd": -6363.5,
+      "sharpe": -2.747419885691434,
+      "max_dd_usd": -8174.5,
+      "worst_day_usd": -589.5,
+      "active_days_pct": 80.2919708029197,
+      "pnl_over_dd": -0.7784573980059942
+    },
+    "V (vid\u00e9o)": {
+      "pnl_usd": 2992.7857142857174,
+      "sharpe": 1.2882877723561867,
+      "max_dd_usd": -2048.5535714285797,
+      "worst_day_usd": -515.9285714285725,
+      "active_days_pct": 59.12408759124088,
+      "pnl_over_dd": 1.4609262633042435
+    },
+    "S02+S03": {
+      "pnl_usd": 420.0,
+      "sharpe": 0.14876843691661246,
+      "max_dd_usd": -3040.5,
+      "worst_day_usd": -1334.0,
+      "active_days_pct": 72.26277372262774,
+      "pnl_over_dd": 0.13813517513566848
+    },
+    "S02+S03+V": {
+      "pnl_usd": 3412.7857142857174,
+      "sharpe": 0.7345260870620166,
+      "max_dd_usd": -3113.41071428571,
+      "worst_day_usd": -1776.4285714285725,
+      "active_days_pct": 83.21167883211679,
+      "pnl_over_dd": 1.096156603632904
+    },
+    "corr": {
+      "S02": {
+        "S02": 1.0,
+        "S03": 0.075,
+        "S04 (shadow)": 0.24,
+        "V (vid\u00e9o)": 0.643
+      },
+      "S03": {
+        "S02": 0.075,
+        "S03": 1.0,
+        "S04 (shadow)": 0.108,
+        "V (vid\u00e9o)": 0.009
+      },
+      "S04 (shadow)": {
+        "S02": 0.24,
+        "S03": 0.108,
+        "S04 (shadow)": 1.0,
+        "V (vid\u00e9o)": 0.343
+      },
+      "V (vid\u00e9o)": {
+        "S02": 0.643,
+        "S03": 0.009,
+        "S04 (shadow)": 0.343,
+        "V (vid\u00e9o)": 1.0
+      }
+    }
+  },
+  "candidate_after_20261002": {
+    "trades": 32,
+    "pnl_usd": 1820.5714285714275
+  }
+}

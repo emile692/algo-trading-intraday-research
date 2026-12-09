@@ -1,0 +1,65 @@
+{
+  "campaign": "algovibes_viewer_trend_replication_20261209",
+  "written": "2026-12-09, before any computation",
+  "purpose": "Independent replication, on MNQ and NQ futures, of the viewer intraday trend strategy shown in the Algovibes video 'A Viewer Built a Day Trading Strategy I Couldn't Break' (youtube vP9YNnrftiA). Replication request from the user; it does not touch the 20261121 lock and is not a candidate sleeve.",
+  "source_rules_from_video": {
+    "bars": "5-minute candles, Nasdaq",
+    "long_entry_all_true": [
+      "close above a moving average AND the moving average rising",
+      "close breaks above the highest high of the last 8 candles",
+      "efficiency ratio > 0.4",
+      "close outside (above) the noise band: how far the Nasdaq usually moves by this time of day over the last 14 days",
+      "between 09:40 and 15:00 New York time"
+    ],
+    "short_entry": "mirror of the long",
+    "exit": "initial stop 2 x average candle range; trailing stop 3.5 x average range behind the highest point; flat at 15:55",
+    "claims": {
+      "author_cfd_2020_2025": "940 trades, +154 R",
+      "author_2026_holdout": "+33 R",
+      "algovibes_nq_futures_2020_2025": "+156 R",
+      "algovibes_2020_nov2026": "1020 trades, +197 R, PF 1.4, every year positive, win rate 40 %, max DD 21 R, 12 losses in a row, 304 days between equity highs",
+      "algovibes_2026": "+41 R",
+      "random_direction": "median +60 R, best of 100 +131 R",
+      "grid_80": "breakout 6-12, ER 0.3-0.5, trail none-4.5: 80/80 positive, worst +120 R",
+      "cost_x4": "1 point per fill: +157 R",
+      "no_trail": "+270 R, max DD 16 R",
+      "top5pct_removed": "negative"
+    }
+  },
+  "assumptions_not_given_in_video": {
+    "moving_average": "SMA 50 bars of 5 min, rising = SMA_t > SMA_t-1",
+    "efficiency_ratio": "Kaufman ER over 10 bars: |C_t - C_t-10| / sum |C_i - C_i-1|",
+    "average_candle_range": "simple mean of (high - low) over 14 bars of 5 min",
+    "breakout": "close_t > max(high_t-8 .. high_t-1); short: close_t < min(low_t-8 .. low_t-1)",
+    "noise_band": "Zarattini-Aziz-Barbon (2024): sigma(d, t) = mean over the 14 previous RTH sessions of |close(t) / open(09:30) - 1| at the same time of day; upper = max(open_d, prev_close) * (1 + sigma), lower = min(open_d, prev_close) * (1 - sigma); multiplier 1",
+    "indicator_bars": "full Globex 5-min bars (a broker CFD is quoted nearly 24 h); indicators are reset at each contract switch (all switches fall outside RTH)",
+    "signal_window": "signal bar closes between 09:40 and 15:00 inclusive (bar start 09:35 .. 14:55)",
+    "execution": "entry at the open of the next 5-min bar + 1 tick; stop checked on bar high/low, filled at the stop or at the open if gapped through, - 1 tick; trailing level updated at each bar close from the highest high since entry and the current average range, active from the next bar; flat at the open of the 15:55 bar (or at the close of the last RTH bar on half days)",
+    "position_management": "one position at a time; re-entry allowed on a new signal after an exit",
+    "costs": "repo convention: 1 tick slippage per side + 1.25 USD commission per side per contract",
+    "R": "R = 2 x average range at the signal bar (distance entry -> initial stop); trade R = (points - commission in points) / R; sizing is fractional (results in R comparable to the video)",
+    "usd_view": "MNQ: floor(200 / (R points x 2 USD)) contracts, 0 = trade skipped; NQ: 1 contract",
+    "roll_days": "prev_close of the noise band replaced by the open when the RTH contract differs from the previous session"
+  },
+  "data": {
+    "MNQ": "data/downloaded/MNQ_v_0_1m_20190501_20261120.parquet (Databento MNQ.v.0, volume-ranked front month, unadjusted, 2019-05-05 .. 2026-11-19)",
+    "NQ": "data/processed/parquet/NQ_c_0_1m_20260321_095036.parquet (Databento NQ.c.0, calendar front month, 2010-06-06 .. 2026-03-20; c.0 has no expiry Fridays)"
+  },
+  "periods": {
+    "pre2020_holdout_untested_by_anyone": "NQ 2010-06 .. 2019-12 (+ MNQ 2019-05 .. 2019-12)",
+    "author_search": "2020-01-01 .. 2025-12-31",
+    "author_holdout": "2026-01-01 .. end of data",
+    "algovibes_full": "2020-01-01 .. end of data"
+  },
+  "tests": [
+    "T1 base replication per period, per year, MNQ and NQ",
+    "T2 random direction: same signal times, coin-flip direction, 200 draws, seed 20261209",
+    "T3 Algovibes grid 80 (breakout {6,8,10,12} x ER {0.30,0.35,0.40,0.45,0.50} x trail {none,2.5,3.5,4.5})",
+    "T4 2-D heatmaps around the central spec + 729-combination neighbourhood (3^6), share positive, CSCV PBO on monthly R",
+    "T5 cost stress: 0, 1 tick + commission, 2 ticks, 1 point per fill",
+    "T6 exit variant: no trailing (initial stop + flat 15:55)",
+    "T7 concentration: remove top 5 % trades; losing streak; longest time between equity highs",
+    "T8 NQ 2010-2019 holdout with the central spec, no re-tuning"
+  ],
+  "verdict_rule": "Replication = MNQ and NQ 2020+ net R positive, PF > 1.2 and same order of magnitude as +197 R. The pre-2020 holdout is read once with the central spec; it passes if net R > 0 and PF > 1.1. No parameter is selected on the results; heatmaps are descriptive only."
+}
