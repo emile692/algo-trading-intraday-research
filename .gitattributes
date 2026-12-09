@@ -24,3 +24,13 @@ research/price_action_reddit_20261120/*.py text eol=lf
 # Inputs of the 2026-11-21 lock (MNQ v.0) whose sha256 was taken on LF bytes.
 research/mnq_v0_relock_20261121/*.py text eol=lf
 research/locked_eight_sleeve_portfolio_20261121/*.py text eol=lf
+# Algovibes viewer trend replication and the 2026-12-10 lock (N5): only the files written and hashed on LF bytes.
+# Their CSV/JSON outputs (pandas, Path.write_text on Windows) were hashed on CRLF bytes: leave them to core.autocrlf.
+research/algovibes_viewer_trend_replication_20261209/strategy.py text eol=lf
+research/algovibes_viewer_trend_replication_20261209/build_notebook.py text eol=lf
+research/algovibes_viewer_trend_replication_20261209/plot_mnq_sleeves.py text eol=lf
+research/algovibes_viewer_trend_replication_20261209/FROZEN_SPECIFICATION.json text eol=lf
+research/signal_sheet_10_n5_viewer_trend/*.py text eol=lf
+research/locked_nine_sleeve_portfolio_20261210/*.py text eol=lf
+strategy_registry/frozen_strategies/** text eol=lf
+strategy_registry/forward_monitoring/stop_rule_20261210.json text eol=lf
